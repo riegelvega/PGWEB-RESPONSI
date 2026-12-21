@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peta WebGIS &amp; Cari Lokasi — BremBrem Jogja</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.locatecontrol@0.81.1/dist/L.Control.Locate.min.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body class="map-page-body">
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg container" aria-label="Navigasi Utama">
+      <a href="../index.html" class="brand navbar-brand m-0">
+        <span class="brand-badge">🛵</span>
+        <span>Brem<strong>Brem</strong></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Buka menu navigasi">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav nav-links ms-auto align-items-lg-center">
+          <li class="nav-item"><a href="../index.html" class="nav-link">Beranda</a></li>
+          <li class="nav-item"><a href="../pages/menu.html" class="nav-link active">Peta &amp; Order</a></li>
+          <li class="nav-item"><a href="../pages/data.html" class="nav-link">Data Tabel</a></li>
+          <li class="nav-item"><a href="../pages/about.html" class="nav-link">Transparansi</a></li>
+          <li class="nav-item"><a href="../pages/contact.html" class="nav-link">Kontak &amp; Mitra</a></li>
+          <li class="nav-item"><a href="../pages/menu.html" class="btn btn-accent btn-sm ms-lg-2">Buka Peta</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="map-explorer">
+    <!-- FLOATING SEARCH & ROUTE PANEL -->
+    <aside class="map-floating-panel" aria-label="Panel Pencarian Lokasi dan Rute">
+      <div class="panel-header">
+        <h1>Tentukan Rute</h1>
+        <span class="status-pill" id="data-source-badge">Memuat data...</span>
+      </div>
+
+      <div class="mode-tabs" role="tablist">
+        <button type="button" class="mode-tab active" id="tab-jastip">Jastip</button>
+        <button type="button" class="mode-tab" id="tab-anjem">Anjem</button>
+      </div>
+
+      <!-- DUAL SEARCH INPUTS (BEBAS ATUR TITIK A & B) -->
+      <div class="route-inputs-wrap">
+        <!-- TITIK A -->
+        <div class="point-field active-pick" id="field-box-a">
+          <div class="point-field-head">
+            <span class="point-label"><i class="dot dot-a"></i> <span id="label-text-a">Titik A • Lokasi Beli / Spot Jastip</span></span>
+            <div class="point-actions">
+              <button type="button" class="mini-btn" id="btn-gps-a" title="Pakai GPS sebagai Titik A">Lokasiku</button>
+              <button type="button" class="mini-btn active" id="btn-pick-a" title="Klik peta untuk isi Titik A">Pin Peta</button>
+            </div>
+          </div>
+          <input type="text" id="input-point-a" class="point-input" autocomplete="off" placeholder="Cari spot viral atau alamat toko di Jogja..." />
+          <ul class="autocomplete-list hidden" id="ac-list-a"></ul>
+        </div>
+
+        <!-- TOMBOL TUKAR ARAH (SWAP) -->
+        <div class="swap-row">
+          <button type="button" class="btn-swap" id="btn-swap-points" title="Tukar Titik A dan Titik B">Tukar Titik A &amp; B</button>
+        </div>
+
+        <!-- TITIK B -->
+        <div class="point-field" id="field-box-b">
+          <div class="point-field-head">
+            <span class="point-label"><i class="dot dot-b"></i> <span id="label-text-b">Titik B • Lokasi Antar (Tujuan)</span></span>
+            <div class="point-actions">
+              <button type="button" class="mini-btn" id="btn-gps-b" title="Pakai GPS sebagai Titik B">Lokasiku</button>
+              <button type="button" class="mini-btn" id="btn-pick-b" title="Klik peta untuk isi Titik B">Pin Peta</button>
+            </div>
+          </div>
+          <input type="text" id="input-point-b" class="point-input" autocomplete="off" placeholder="Cari alamat antar / kos / klik Lokasiku..." />
+          <ul class="autocomplete-list hidden" id="ac-list-b"></ul>
+        </div>
+      </div>
+
+      <!-- FILTER KATEGORI & BUFFER RADIUS -->
+      <div class="map-filters-row">
+        <select id="map-category-filter" aria-label="Filter kategori spot">
+          <option value="Semua">Kategori: Semua Spot</option>
+          <option value="Kuliner Viral">Kuliner Viral</option>
+          <option value="Jajanan Mahasiswa">Jajanan Mahasiswa</option>
+          <option value="Oleh-Oleh">Oleh-Oleh</option>
+          <option value="Spot Anjem">Spot Anjem</option>
+        </select>
+        <select id="map-radius-filter" aria-label="Filter buffer radius">
+          <option value="0">Buffer Radius: Off</option>
+          <option value="3">Radius 3 km</option>
+          <option value="5">Radius 5 km</option>
+          <option value="8">Radius 8 km</option>
+        </select>
+      </div>
+
+      <p class="quick-spots-title">Pilih cepat spot populer:</p>
+      <div class="quick-spots-chips" id="quick-spots-chips"></div>
+
+      <!-- HINT SEBELUM 2 TITIK TERISI -->
+      <div class="helper-hint" id="helper-hint">
+        Cari nama tempat di <strong>Titik A</strong> &amp; <strong>Titik B</strong>, pakai tombol <strong>Lokasiku</strong> di titik mana saja, atau klik langsung pada peta.
+      </div>
+
+      <!-- RINGKASAN RUTE & TOMBOL LANJUT KE PAGE HITUNG BIAYA -->
+      <div class="route-ready-box hidden" id="route-ready-box">
+        <div class="route-ready-stats">
+          <div>
+            <span>Jarak Tempuh Rute</span>
+            <strong id="preview-dist">0 km</strong>
+            <span id="preview-method">Rute Jalan OSRM</span>
+          </div>
+          <div style="text-align:right">
+            <span>Est. Ongkir Awal</span>
+            <strong id="preview-ongkir">Rp 0</strong>
+          </div>
+        </div>
+        <button type="button" class="btn btn-accent btn-block" id="btn-go-order">
+          Lanjut Pilih Menu &amp; Hitung Biaya →
+        </button>
+      </div>
+    </aside>
+
+    <!-- PETA UTAMA FULL-SCREEN -->
+    <div id="fullscreen-map" aria-label="Peta WebGIS BremBrem Yogyakarta"></div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet.locatecontrol@0.81.1/dist/L.Control.Locate.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/map.js"></script>
+</body>
+</html>

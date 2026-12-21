@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BremBrem — WebGIS Jastip &amp; Anjem Transparan Jogja</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg container" aria-label="Navigasi Utama">
+      <a href="index.html" class="brand navbar-brand m-0">
+        <span class="brand-badge">🛵</span>
+        <span>Brem<strong>Brem</strong></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Buka menu navigasi">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav nav-links ms-auto align-items-lg-center">
+          <li class="nav-item"><a href="index.html" class="nav-link active">Beranda</a></li>
+          <li class="nav-item"><a href="pages/menu.html" class="nav-link">Peta &amp; Order</a></li>
+          <li class="nav-item"><a href="pages/data.html" class="nav-link">Data Tabel</a></li>
+          <li class="nav-item"><a href="pages/about.html" class="nav-link">Transparansi</a></li>
+          <li class="nav-item"><a href="pages/contact.html" class="nav-link">Kontak &amp; Mitra</a></li>
+          <li class="nav-item"><a href="pages/menu.html" class="btn btn-accent btn-sm ms-lg-2">Buka Peta</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <span class="pill">WebGIS Jastip &amp; Anjem Yogyakarta • 0% Potongan Aplikator</span>
+          <h1>Cari Titik di Peta, Pilih Menu, Bayar Ongkir Sesuai Jarak Nyata</h1>
+          <p>
+            BremBrem menggantikan tarif flat yang tidak adil dengan perhitungan jarak rute jalan raya berbasis WebGIS.
+            Hemat di kantong mahasiswa, ongkir 100% utuh diterima driver.
+          </p>
+          <div class="hero-actions">
+            <a href="pages/menu.html" class="btn btn-accent btn-lg">Buka Peta &amp; Cari Lokasi</a>
+            <a href="pages/about.html" class="btn btn-outline-light btn-lg">Pelajari Rumus Tarif</a>
+          </div>
+          <div class="hero-metrics">
+            <div><strong>Rp 1,2 / m</strong><span>Basis 1L Pertalite / 10 km</span></div>
+            <div><strong>Rp 2.000</strong><span>Biaya Dasar Jasa</span></div>
+            <div><strong>0%</strong><span>Potongan Driver</span></div>
+          </div>
+        </div>
+
+        <aside class="receipt-preview" aria-label="Contoh Struk Transparan">
+          <div class="receipt-head">
+            <strong>Contoh Struk BremBrem</strong>
+            <span class="badge badge-normal">Rute Nyata OSRM</span>
+          </div>
+          <p class="receipt-route">Mie Gacoan Gejayan → Kos Pogung (3.400 m)</p>
+          <ul class="receipt-lines">
+            <li><span>BBM &amp; Jalan (Rp 1,2 × 3.400 m)</span><strong>Rp 4.080</strong></li>
+            <li><span>Biaya Dasar Jasa</span><strong>Rp 2.000</strong></li>
+            <li><span>Biaya Antre (Ekstrem)</span><strong>Rp 4.000</strong></li>
+            <li><span>Ongkir Bulat (ke atas Rp 500)</span><strong>Rp 10.500</strong></li>
+            <li><span>2× Mie Hompimpa + 1× Udang Keju</span><strong>Rp 31.000</strong></li>
+            <li class="receipt-total"><span>Total Estimasi</span><strong>Rp 41.500</strong></li>
+          </ul>
+          <p class="receipt-foot">Potongan platform: Rp 0 • Driver terima ongkir utuh</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ALUR PENGGUNAAN -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Cara Order di BremBrem</h2>
+          <p>Alur cepat ala aplikasi peta, tanpa potongan tersembunyi.</p>
+        </div>
+        <div class="steps-grid">
+          <article class="info-card">
+            <div class="icon-box">🔍</div>
+            <h3>1. Cari Titik di Peta</h3>
+            <p>Bebas tentukan Titik A (jemput/beli) &amp; Titik B (antar/tujuan) lewat search bar, GPS Lokasiku, atau klik peta.</p>
+          </article>
+          <article class="info-card">
+            <div class="icon-box">🍜</div>
+            <h3>2. Klik Menu &amp; Harga</h3>
+            <p>Untuk spot kuliner Jogja, daftar menu &amp; harga langsung tampil—tinggal klik jumlah plus tambah catatan khusus.</p>
+          </article>
+          <article class="info-card">
+            <div class="icon-box">🧾</div>
+            <h3>3. Cek Struk Transparan</h3>
+            <p>Jarak rute jalan raya dihitung otomatis memakai rumus (B × J) + 2.000 sehingga semua angka terbuka di awal.</p>
+          </article>
+          <article class="info-card">
+            <div class="icon-box">💬</div>
+            <h3>4. Checkout ke WhatsApp</h3>
+            <p>Order tercatat di database MySQL dan otomatis membuka WhatsApp berisi pin Google Maps &amp; rincian struk.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREVIEW TENTANG KAMI -->
+    <section class="section section-alt">
+      <div class="container about-preview-grid">
+        <div>
+          <span class="pill pill-soft">Tentang BremBrem</span>
+          <h2>Transparan untuk Pembeli, Adil untuk Mitra Driver</h2>
+          <p>
+            Tarif flat sering bikin jarak 1 km terasa mahal sementara rute 9 km merugikan driver.
+            Dengan WebGIS BremBrem, jarak dihitung dari jalur jalan raya sebenarnya menggunakan patokan
+            BBM Pertalite eceran dan biaya dasar tetap.
+          </p>
+          <a href="pages/about.html" class="btn btn-primary">Coba Simulator Tarif</a>
+        </div>
+        <div class="formula-box">
+          <h3>Rumus Inti BremBrem</h3>
+          <div class="formula-display">Total = (B × J) + 2.000 + Harga Barang</div>
+          <ul class="formula-legend">
+            <li><strong>B</strong> = Rp 12.000 ÷ 10.000 m = <strong>Rp 1,2 / meter</strong></li>
+            <li><strong>J</strong> = Jarak rute jalan (meter) dari Titik A ke Titik B</li>
+            <li><strong>+ Opsional</strong> = Biaya antre spot viral &amp; kondisi hujan (terbuka di struk)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="index.html" class="brand brand-light">
+          <span class="brand-badge">🛵</span>
+          <span>Brem<strong>Brem</strong></span>
+        </a>
+        <p class="footer-desc">
+          WebGIS Jastip Kuliner Viral &amp; Anjem Transparan wilayah Sleman, Kota Yogyakarta, dan Bantul.
+        </p>
+      </div>
+      <div>
+        <h4>Navigasi</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="pages/menu.html">Peta WebGIS &amp; Order</a></li>
+          <li><a href="pages/about.html">Transparansi Tarif</a></li>
+          <li><a href="pages/contact.html">Kontak &amp; Mitra Driver</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Operasional &amp; Kontak</h4>
+        <ul class="footer-links">
+          <li>Area: Sleman, Kota Jogja, Bantul</li>
+          <li>Jam Layanan: 07.00 – 22.00 WIB</li>
+          <li>WhatsApp: +62 812-3456-7890</li>
+          <li>Instagram: @brembrem.jogja</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 BremBrem Jogja. Tarif Transparan Berbasis WebGIS, 100% Ongkir untuk Driver.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

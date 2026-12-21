@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pilih Menu &amp; Hitung Biaya — BremBrem Jogja</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/icons/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar navbar-expand-lg container" aria-label="Navigasi Utama">
+      <a href="../index.html" class="brand navbar-brand m-0">
+        <span class="brand-badge">🛵</span>
+        <span>Brem<strong>Brem</strong></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Buka menu navigasi">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav nav-links ms-auto align-items-lg-center">
+          <li class="nav-item"><a href="../index.html" class="nav-link">Beranda</a></li>
+          <li class="nav-item"><a href="../pages/menu.html" class="nav-link">Peta &amp; Order</a></li>
+          <li class="nav-item"><a href="../pages/data.html" class="nav-link">Data Tabel</a></li>
+          <li class="nav-item"><a href="../pages/about.html" class="nav-link">Transparansi</a></li>
+          <li class="nav-item"><a href="../pages/contact.html" class="nav-link">Kontak &amp; Mitra</a></li>
+          <li class="nav-item"><a href="../pages/menu.html" class="btn btn-accent btn-sm ms-lg-2">Buka Peta</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container banner-flex">
+        <div>
+          <h1>Pilih Menu &amp; Rincian Biaya Transparan</h1>
+          <p>Cek ulang rute, klik menu pesananmu, tambahkan catatan khusus, lalu kirim ke WhatsApp.</p>
+        </div>
+        <a href="menu.html" class="btn btn-outline-light">← Ubah Titik di Peta</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Jika user membuka order.html langsung tanpa memilih rute di peta -->
+        <div class="card-panel hidden" id="empty-route-alert" style="text-align:center;padding:2.5rem">
+          <h2>Belum Ada Rute yang Dipilih</h2>
+          <p style="color:var(--muted)">Silakan tentukan Titik A (Jemput/Beli) dan Titik B (Antar/Tujuan) terlebih dahulu di peta WebGIS.</p>
+          <a href="menu.html" class="btn btn-primary">Kembali ke Peta WebGIS</a>
+        </div>
+
+        <div class="order-layout" id="order-main-layout">
+          <!-- KOLOM KIRI: RINGKASAN RUTE + DAFTAR MENU + DATA PEMESAN -->
+          <div>
+            <div class="route-summary-card">
+              <div class="route-summary-row">
+                <span class="badge badge-cat" id="sum-mode-badge">MODE JASTIP</span>
+                <strong id="sum-distance">0 m</strong>
+              </div>
+              <div><strong>Titik A (Jemput / Beli):</strong> <span id="sum-point-a">-</span></div>
+              <div><strong>Titik B (Antar / Tujuan):</strong> <span id="sum-point-b">-</span></div>
+            </div>
+
+            <!-- DAFTAR MENU & HARGA DARI MYSQL -->
+            <div class="card-panel" id="menu-picker-section" style="margin-bottom:1.25rem">
+              <h2 style="margin:0 0 0.25rem">Daftar Menu &amp; Harga</h2>
+              <p style="margin:0;color:var(--muted);font-size:0.9rem">Tinggal klik tombol <strong>+</strong> untuk memilih menu. Subtotal harga otomatis masuk ke struk.</p>
+              <div class="menu-picker-grid" id="menu-picker-grid"></div>
+            </div>
+
+            <!-- INPUT HARGA MANUAL (BILA TEMPAT CUSTOM NON-DATABASE) -->
+            <div class="card-panel hidden" id="manual-price-box" style="margin-bottom:1.25rem">
+              <h2 style="margin:0 0 0.4rem">Estimasi Harga Titipan (Tempat Custom)</h2>
+              <p style="margin:0 0 0.8rem;color:var(--muted);font-size:0.9rem">
+                Lokasi ini di luar daftar menu database. Masukkan estimasi harga barang/makanan—nanti tetap dibayar sesuai foto nota asli.
+              </p>
+              <div class="form-group" style="margin-bottom:0">
+                <label for="manual-item-price">Estimasi Harga Barang / Makanan (Rp)</label>
+                <input type="number" id="manual-item-price" min="0" step="1000" value="0" />
+              </div>
+            </div>
+
+            <!-- FORM DATA PEMESAN & CATATAN -->
+            <form class="card-panel" id="order-checkout-form">
+              <h2 style="margin:0 0 1rem">Data Pemesan &amp; Catatan</h2>
+              <div class="form-group">
+                <label for="customer-name">Nama Pemesan</label>
+                <input type="text" id="customer-name" placeholder="Contoh: Raka (Kos Pogung)" required />
+              </div>
+              <div class="form-group">
+                <label for="customer-wa">Nomor WhatsApp Pemesan</label>
+                <input type="tel" id="customer-wa" placeholder="08xxxxxxxxxx" required />
+              </div>
+              <div class="form-group">
+                <label for="order-notes">Catatan Khusus (Level Pedas, Rasa, Patokan Lokasi)</label>
+                <textarea id="order-notes" rows="3" placeholder="Contoh: Mie Hompimpa level 2, tanpa daun bawang. Patokan kos gerbang hijau samping laundry."></textarea>
+              </div>
+
+              <div class="form-options">
+                <label class="checkbox-row">
+                  <input type="checkbox" id="opt-rain" />
+                  <span>Kondisi Sedang Hujan (+Rp 2.000)</span>
+                </label>
+                <label class="checkbox-row" id="wrap-multistop">
+                  <input type="checkbox" id="opt-multistop" />
+                  <span>Multi-Stop / Tambah 1 Gerai (+Rp 3.000)</span>
+                </label>
+              </div>
+
+              <button type="submit" class="btn btn-accent btn-lg btn-block">
+                Simpan Order &amp; Kirim via WhatsApp
+              </button>
+              <div id="order-feedback" class="form-feedback hidden" role="status"></div>
+            </form>
+          </div>
+
+          <!-- KOLOM KANAN: STRUK TRANSPARANSI REAL-TIME -->
+          <aside class="sticky-receipt">
+            <div class="receipt-box" aria-live="polite">
+              <div class="receipt-head">
+                <strong>Struk Transparansi BremBrem</strong>
+                <span class="badge badge-normal" id="rcp-dist-badge">0 m</span>
+              </div>
+
+              <!-- Ringkasan menu yang dipilih -->
+              <ul class="receipt-lines hidden" id="rcp-cart-summary" style="border-bottom:1px dashed #cbd5e1;padding-bottom:0.5rem;margin-bottom:0.5rem"></ul>
+
+              <ul class="receipt-lines">
+                <li><span>BBM &amp; Jalan (Rp 1,2 × <span id="rcp-meter">0</span> m)</span><strong id="rcp-fuel">Rp 0</strong></li>
+                <li><span>Biaya Dasar Jasa</span><strong>Rp 2.000</strong></li>
+                <li id="row-queue"><span>Biaya Antre (<span id="rcp-queue-label">Normal</span>)</span><strong id="rcp-queue">Rp 0</strong></li>
+                <li id="row-extra" class="hidden"><span>Tambahan (Hujan / Multi-Stop)</span><strong id="rcp-extra">Rp 0</strong></li>
+                <li><span><strong>Ongkir Bulat</strong> (ke atas Rp 500)</span><strong id="rcp-shipping">Rp 0</strong></li>
+                <li id="row-goods"><span>Total Harga Menu / Barang</span><strong id="rcp-goods">Rp 0</strong></li>
+                <li class="receipt-total"><span>Total Estimasi Bayar</span><strong id="rcp-total">Rp 0</strong></li>
+              </ul>
+              <p class="receipt-foot">Potongan Platform: <strong>Rp 0</strong> • Barang dibayar sesuai foto nota asli dari kasir.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="../index.html" class="brand brand-light">
+          <span class="brand-badge">🛵</span>
+          <span>Brem<strong>Brem</strong></span>
+        </a>
+        <p class="footer-desc">
+          WebGIS Jastip Kuliner Viral &amp; Anjem Transparan wilayah Sleman, Kota Yogyakarta, dan Bantul.
+        </p>
+      </div>
+      <div>
+        <h4>Navigasi</h4>
+        <ul class="footer-links">
+          <li><a href="../index.html">Beranda</a></li>
+          <li><a href="../pages/menu.html">Peta WebGIS &amp; Order</a></li>
+          <li><a href="../pages/about.html">Transparansi Tarif</a></li>
+          <li><a href="../pages/contact.html">Kontak &amp; Mitra Driver</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Operasional &amp; Kontak</h4>
+        <ul class="footer-links">
+          <li>Area: Sleman, Kota Jogja, Bantul</li>
+          <li>Jam Layanan: 07.00 – 22.00 WIB</li>
+          <li>WhatsApp: +62 812-3456-7890</li>
+          <li>Instagram: @brembrem.jogja</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container">
+        <p>© 2026 BremBrem Jogja. Tarif Transparan Berbasis WebGIS, 100% Ongkir untuk Driver.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/order.js"></script>
+</body>
+</html>
